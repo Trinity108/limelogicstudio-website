@@ -1,0 +1,157 @@
+/* limelogicstudio.com/google/ and the private client guide.
+   The page is the shop from the nine clips, top to bottom: night sky, the shop, its wall, the street. */
+@font-face{font-family:'Clash Display';src:url('../assets/fonts/ClashDisplay-Variable.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'DM Sans';src:url('../assets/fonts/DMSans-Variable.woff2') format('woff2');font-weight:100 1000;font-display:swap}
+@font-face{font-family:Anton;src:url('../assets/fonts/Anton-subset.woff2') format('woff2');font-display:swap}
+
+:root{
+  --night:1;
+  --sky:#1F3468; --navy:#0D1B2A; --panel:#12293F; --street:#3A4150; --kerb:#E2D8C8;
+  --pink:#F4A6B6; --pink-line:#E99BAD; --teal:#2BB3A6; --trim:#FFF3D6; --paper:#FFFBF0;
+  --chalk:#24453F; --wood:#8D5A2C; --lime:#A9CC32; --lime-hi:#C2E34F; --coral:#A93A28;
+  --pad:clamp(20px,5vw,72px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:125%;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--street);color:var(--navy);font:500 1rem/1.5 'DM Sans',sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Clash Display',sans-serif;font-weight:700;line-height:1.04;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.75rem,5vw,3rem)}
+h3{font-size:clamp(1.35rem,2.4vw,1.6rem)}
+p{margin:0;text-wrap:pretty}
+img,video,svg{display:block;max-width:100%}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:4px solid var(--navy);outline-offset:3px;box-shadow:0 0 0 3px #fff;border-radius:10px}
+.skip{position:absolute;left:-9999px;top:0;z-index:9;background:var(--lime);padding:14px 20px}
+.skip:focus{left:0}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:12px 28px;border:0;border-radius:14px;
+  background:var(--lime);color:var(--navy);font:700 1rem/1.2 'DM Sans',sans-serif;text-align:center;text-decoration:none;cursor:pointer;
+  box-shadow:0 5px 0 #6F8A16;transition:transform .12s,box-shadow .12s,background .12s}
+.btn:hover{background:var(--lime-hi)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #6F8A16}
+.btn.plain{background:transparent;box-shadow:inset 0 0 0 3px var(--navy)}
+.btn.big{font-size:1.2rem;min-height:76px;padding:16px 40px}
+
+/* 1. night sky */
+.hero{position:relative;background:radial-gradient(circle at calc(100% - 92px) 68px,#F4F0DC 0 34px,#4A5C9A 35px 52px,transparent 53px),#2A4687 url('../assets/google/hills-v1.svg') 50% 100%/auto min(46%,460px) repeat-x;color:#fff;overflow:hidden}
+.top{padding:22px var(--pad) 0}
+.logo{display:inline-block;background:#F5F5F0;border-radius:16px;padding:12px 18px}
+.logo img{width:150px;height:auto}
+.hero-in{display:grid;gap:34px;padding:34px var(--pad) 72px;max-width:1500px;margin:auto}
+.hero-words{display:grid;gap:18px;justify-items:start;align-content:center}
+.hero h1{font-size:clamp(2.6rem,7.6vw,5.4rem);line-height:.95}
+.hero p{max-width:27em;font-size:clamp(1rem,1.5vw,1.2rem)}
+.hero .btn{margin-top:10px}
+.clip{margin:0}
+.frame{position:relative;background:var(--navy);border-radius:20px;padding:12px;border-top:6px solid var(--lime)}
+.frame video{width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:var(--panel)}
+.sound{position:absolute;left:28px;top:28px;display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 22px 8px 16px;border:0;border-radius:28px;
+  background:#fff;color:var(--navy);font:700 .95rem 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+figcaption{padding:16px 4px 0}
+summary{cursor:pointer;padding:8px 0;text-decoration:underline;text-underline-offset:4px;width:max-content}
+@media(min-width:1000px){.hero-in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:center;padding-block:40px 120px}}
+
+/* 2. the shop, lit by the ticks */
+.check{position:relative;display:grid;background:var(--street)}
+.scene{position:sticky;top:0;height:46svh;min-height:300px;overflow:hidden;z-index:1;background:#4B5596}
+.scene svg{width:100%;height:100%}
+.board{display:grid;gap:14px;background:var(--navy);color:#fff;padding:26px var(--pad) 48px;border-top:6px solid var(--lime)}
+.board-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.count{background:var(--lime);color:var(--navy);font-weight:800;font-size:1.05rem;padding:5px 18px;border-radius:24px;white-space:nowrap}
+.dots{display:flex;gap:8px}
+.dots i{width:14px;height:14px;border-radius:50%;border:2.5px solid #7F93A6}
+.dots i.on{background:var(--lime);border-color:var(--lime)}
+.board h2{font-size:clamp(1.55rem,2.5vw,2rem)}
+.board ol{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:8px}
+.board li label{display:flex;align-items:center;gap:16px;min-height:60px;padding:10px 16px;border-radius:12px;background:#1B3A55;font-weight:600;line-height:1.25;cursor:pointer}
+@media(hover:hover){.board li label:hover{background:#244A6B}}
+.board input{appearance:none;flex:none;width:34px;height:34px;margin:0;border:3px solid #A9BBCB;border-radius:9px;background:var(--navy);cursor:pointer;display:grid;place-items:center}
+.board input:checked{background:var(--lime);border-color:var(--lime)}
+.board input:checked::after{content:'';width:9px;height:18px;border:solid var(--navy);border-width:0 5px 5px 0;transform:translateY(-2px) rotate(42deg)}
+.board :focus-visible{outline-color:#fff;box-shadow:none}
+.result{min-height:3.2em}
+@media(min-width:1000px){
+  .scene,.board{grid-area:1/1}
+  .scene{height:100svh;min-height:680px}
+  .board{z-index:2;justify-self:end;align-self:center;width:min(560px,42vw);margin:5svh var(--pad) 5svh 0;padding:26px 30px 32px;border-radius:24px;gap:10px}
+  .board ol{gap:5px;margin-top:0}
+  .board li label{min-height:46px;padding:4px 14px;font-size:.95rem}
+  .board input{width:30px;height:30px}
+}
+
+/* 3. the shop wall */
+.wall{position:relative;background:repeating-linear-gradient(180deg,var(--pink) 0 57px,#F19FB0 57px 60px);padding-bottom:64px;border-bottom:64px solid var(--teal)}
+/* fretwork along the top, like the eave in the clips */
+.wall::before{content:'';display:block;height:52px;background:
+  radial-gradient(circle at 30px 22px,var(--pink-line) 0 6px,transparent 6.5px) 0 14px/60px 38px repeat-x,
+  radial-gradient(ellipse 25px 34px at 30px 0,#FFF8E8 98%,transparent) 0 14px/60px 38px repeat-x,
+  linear-gradient(var(--trim) 0 0) 0 0/100% 15px no-repeat}
+.tools,.prices{max-width:1320px;margin:auto;padding:56px var(--pad) 0}
+.lede{margin-top:14px}
+.pair{display:grid;gap:28px;margin-top:32px}
+.tool{display:grid;gap:14px;align-content:start;background:var(--paper);border:10px solid var(--trim);outline:3px solid #D9BE86;padding:clamp(20px,3vw,36px);border-radius:6px}
+.tool label{font-weight:700;margin-top:6px}
+.tool input,.tool textarea{width:100%;font:600 1.15rem/1.45 'DM Sans',sans-serif;color:var(--navy);background:#fff;border:3px solid var(--navy);border-radius:10px;padding:14px 16px}
+.tool textarea{font-size:1rem;font-weight:500;resize:vertical}
+.tool ::placeholder{color:#5D6B78;opacity:1;font-weight:500}
+.tool .btn{justify-self:start}
+.out{display:grid;gap:16px}
+.out output{display:block;background:#E3F4B8;border-radius:10px;padding:14px 16px;font-weight:800;font-size:1.05rem;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+.msg{font-weight:600}
+.msg:empty{display:none}
+.msg.bad,.num.bad{color:var(--coral)}
+.num{font-weight:800;font-variant-numeric:tabular-nums}
+.meter{height:16px;border-radius:8px;background:#E4DCCB;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:#5E8A12}
+.meter i.bad{background:var(--coral)}
+.more{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:14px}
+.more a{display:block;padding:20px 24px;background:var(--navy);color:#fff;border-radius:14px;text-decoration:none;line-height:1.4}
+.more a:hover{background:#1B3A55}
+.more b{display:block;font:700 1.2rem/1.2 'Clash Display',sans-serif;color:var(--lime);margin-bottom:4px}
+@media(min-width:900px){.pair,.more{grid-template-columns:1fr 1fr}}
+
+/* the two prices, chalked on boards */
+.prices{padding-top:88px;scroll-margin-top:0}
+#pick{display:grid;gap:28px;margin:34px 0 26px}
+.chalk{position:relative;display:block;cursor:pointer}
+.chalk input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.chalk-in{display:grid;gap:14px;align-content:start;height:100%;background:var(--chalk);color:#F3FAF6;border:16px solid var(--wood);border-radius:12px;padding:clamp(22px,3vw,38px)}
+.who{font:700 clamp(1.4rem,3vw,1.75rem)/1.1 'Clash Display',sans-serif}
+.price{font:400 clamp(3.4rem,8vw,5.2rem)/1 Anton,Impact,sans-serif;color:#C6EA4E;letter-spacing:.01em}
+.li{display:block;font-size:1rem;border-top:2px dashed #5C8279;padding-top:14px}
+@media(hover:hover){.chalk:hover .chalk-in{border-color:#B47A42}.chalk:hover input:checked+.chalk-in{border-color:var(--lime)}}
+.chalk input:checked+.chalk-in{border-color:var(--lime)}
+.chalk input:checked+.chalk-in .who::after{content:'✓';margin-left:12px;color:#C6EA4E;font-family:'DM Sans',sans-serif}
+.chalk input:focus-visible+.chalk-in{outline:4px solid var(--navy);outline-offset:4px}
+.note{max-width:44em}
+.prices .btn{margin-top:30px}
+.typed{margin-top:22px;max-width:44em}
+.typed q{font-weight:700}
+@media(min-width:900px){#pick{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.btn.big{width:100%;padding-inline:16px}.tool .btn{width:100%}.row{width:100%}}
+
+/* 4. the street */
+.street{background:linear-gradient(var(--kerb) 0 26px,#B9AE9D 26px 36px,var(--street) 36px);color:#fff;padding:80px var(--pad) 56px;display:grid;gap:12px}
+.street a{display:inline-block;padding:6px 0;margin-right:22px}
+.street :focus-visible{outline-color:#fff}
+.small{font-size:18px}
+
+/* the private client guide */
+.guide-top{background:radial-gradient(circle at calc(100% - 92px) 68px,#F4F0DC 0 34px,#4A5C9A 35px 52px,transparent 53px),#2A4687 url('../assets/google/hills-v1.svg') 50% 100%/auto min(46%,460px) repeat-x;color:#fff}
+.guide-top .top{max-width:1100px;margin:auto}
+.guide-top .in{padding:34px var(--pad) 72px;max-width:1100px;margin:auto;display:grid;gap:16px}
+.guide-top h1{font-size:clamp(1.9rem,5.6vw,3.6rem);overflow-wrap:anywhere}
+.steps{list-style:none;margin:0 auto;padding:20px var(--pad) 40px;max-width:1100px;display:grid;gap:56px}
+.steps>li{display:grid;gap:18px;scroll-margin-top:20px}
+.steps h2{font-size:clamp(1.5rem,3.6vw,2.3rem)}
+.paste{background:var(--paper);border:10px solid var(--trim);outline:3px solid #D9BE86;border-radius:6px;padding:clamp(18px,3vw,30px);display:grid;gap:14px;justify-items:start}
+.paste .txt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1rem;width:100%}
+.paste ol{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:16px}
+.paste ol li{display:grid;gap:10px;justify-items:start;border-top:2px dashed #D9BE86;padding-top:16px}
+.help{font-weight:700;display:inline-block;padding:10px 0;text-underline-offset:4px;justify-self:start}
+.gone{min-height:100svh;display:grid;place-content:center;justify-items:start;gap:20px;padding:var(--pad);background:var(--sky);color:#fff}
+.gone h1{font-size:clamp(2rem,6vw,3.8rem);max-width:12em}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}

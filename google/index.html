@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en-TT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can people find your business on Google? | LimeLogic Media Lab</title>
+<meta name="description" content="Check your Google Business Profile in nine ticks, make your WhatsApp link and write your description, free. Then finish it yourself for TT$450, or we do it for TT$950.">
+<link rel="canonical" href="https://limelogicstudio.com/google/">
+<meta property="og:title" content="Can people find you on Google?">
+<meta property="og:description" content="Nine ticks to check your Google profile. Free tools for Trinidad and Tobago businesses.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://limelogicstudio.com/google/">
+<meta property="og:image" content="https://limelogicstudio.com/assets/google/og-v1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1F3468">
+<link rel="icon" type="image/x-icon" href="/assets/images/favicon.ico">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/images/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/ClashDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/DMSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/google.css?v=20261207">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<main id="main">
+<section class="hero">
+  <header class="top">
+    <a class="logo" href="/"><img src="/assets/google/logo-v1.webp" width="458" height="184" alt="LimeLogic Media Lab, home"></a>
+  </header>
+  <div class="hero-in">
+    <div class="hero-words">
+      <h1>Can people find you?</h1>
+      <p>Somebody searches Google for what you sell. If your profile is empty, they message the next shop.</p>
+      <p>Check yours here, free. It takes nine ticks.</p>
+      <a class="btn" href="#check">Check my profile</a>
+    </div>
+    <figure class="clip">
+      <div class="frame">
+        <video id="clip1" muted loop playsinline preload="metadata" width="1920" height="1080" poster="/assets/google/poster-1-v1.webp" aria-label="Step 1 of 9, open your profile. 21 seconds.">
+          <source src="/assets/google/clip-1-v1.mp4" type="video/mp4">
+        </video>
+        <button class="sound" id="sound" type="button"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>Play with sound</button>
+      </div>
+      <figcaption>
+        <b>Step 1 of 9: open your profile.</b>
+        <details><summary>Read what it says</summary><p>Use a computer for this. Go to business.google.com, and sign in with your own Google account. If your business is there, click See your profile. If it's not there, click Add business, and follow the steps. This menu is where we do everything.</p></details>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="check" id="check" aria-labelledby="check-h">
+  <div class="scene" aria-hidden="true"><svg id="shop" preserveAspectRatio="xMidYMax slice"></svg></div>
+  <form class="board" id="ticks">
+    <div class="board-top">
+      <output class="count" id="count">0 of 9</output>
+      <span class="dots" id="dots" aria-hidden="true"></span>
+    </div>
+    <h2 id="check-h">Is your shop open on Google?</h2>
+    <p>Search your business name on Google. Tick what you see.</p>
+    <ol>
+      <li><label><input type="checkbox" value="1" data-left="open my profile"><span>Your business comes up</span></label></li>
+      <li><label><input type="checkbox" value="2" data-left="get verified"><span>Google has verified that it's yours</span></label></li>
+      <li><label><input type="checkbox" value="3" data-left="set my hours"><span>Your hours are right</span></label></li>
+      <li><label><input type="checkbox" value="4" data-left="logo and cover photo"><span>Your logo and cover photo are up</span></label></li>
+      <li><label><input type="checkbox" value="5" data-left="add my services"><span>Your services are listed</span></label></li>
+      <li><label><input type="checkbox" value="6" data-left="add my description"><span>Your description is filled in</span></label></li>
+      <li><label><input type="checkbox" value="7" data-left="add my WhatsApp"><span>People can WhatsApp you from Google</span></label></li>
+      <li><label><input type="checkbox" value="8" data-left="link my social pages"><span>Your social pages are linked</span></label></li>
+      <li><label><input type="checkbox" value="9" data-left="WhatsApp in my bios"><span>Your WhatsApp is in your social bios</span></label></li>
+    </ol>
+    <div class="result" id="result" role="status"><p><b>Your shop is still dark.</b> Tick the first thing you have.</p></div>
+    <a class="btn" id="finish" href="#finish-it" hidden>See two ways to finish it</a>
+  </form>
+</section>
+
+<div class="wall">
+  <section class="tools" aria-labelledby="tools-h">
+    <h2 id="tools-h">Two things you can fix now</h2>
+    <p class="lede">Nothing you type here is saved or sent to us.</p>
+    <div class="pair">
+      <form class="tool" id="wa">
+        <h3>Make your WhatsApp link</h3>
+        <p>Google asks for a link, not a number. Type your number and copy the link.</p>
+        <label for="wa-n">Your WhatsApp number</label>
+        <input id="wa-n" type="tel" inputmode="tel" autocomplete="off" placeholder="868 555 0123" aria-describedby="wa-m">
+        <div class="out" id="wa-o" hidden>
+          <output id="wa-l" for="wa-n"></output>
+          <div class="row"><button class="btn" type="button" data-copy="wa-l">Copy link</button><a class="btn plain" id="wa-t" target="_blank" rel="noopener">Test it</a></div>
+        </div>
+        <p class="msg" id="wa-m" role="status"></p>
+      </form>
+      <form class="tool" id="de">
+        <h3>Write your description</h3>
+        <p>Say what you sell, where you are and how to order. Google stops you at 750 characters.</p>
+        <label for="de-t">Your description</label>
+        <textarea id="de-t" rows="7" aria-describedby="de-n de-m" placeholder="We make fresh juice and hot lunch, Monday to Friday, 9 to 5. Having a party? Order juice and food trays two days ahead. Message us on WhatsApp, or pass by the shop."></textarea>
+        <div class="meter" aria-hidden="true"><i id="de-b"></i></div>
+        <p class="num" id="de-n">0 of 750</p>
+        <p class="msg" id="de-m" role="status"></p>
+        <button class="btn" type="button" data-copy="de-t">Copy description</button>
+      </form>
+    </div>
+    <ul class="more">
+      <li><a href="https://hooks.limelogicstudio.com/"><b>Trini Hook Generator</b> Pick your business. Get a post you can make today.</a></li>
+      <li><a href="https://limelogic-ai-audit.pages.dev/"><b>Caribbean Business AI Audit</b> A score out of 100 and the three things to fix first, in two minutes.</a></li>
+    </ul>
+  </section>
+
+  <section class="prices" id="finish-it" aria-labelledby="prices-h">
+    <h2 id="prices-h">Two ways to finish it</h2>
+    <form id="pick">
+      <label class="chalk">
+        <input type="radio" name="way" value="you">
+        <span class="chalk-in">
+          <span class="who">You do it</span>
+          <span class="price">TT$450</span>
+          <span class="li">All nine clips on your own private page. Watch one, do one.</span>
+          <span class="li">Your description, services and WhatsApp link, written by us. You paste them in.</span>
+          <span class="li">Stuck? Message us the clip number.</span>
+        </span>
+      </label>
+      <label class="chalk">
+        <input type="radio" name="way" value="we">
+        <span class="chalk-in">
+          <span class="who">We do it</span>
+          <span class="price">TT$950</span>
+          <span class="li">You sign in and enter your own code. We never ask for your password.</span>
+          <span class="li">We do the rest: your hours, photos, services, description, WhatsApp and social links.</span>
+        </span>
+      </label>
+    </form>
+    <p class="note">Google checks every business itself. That can take up to five business days, whichever way you choose.</p>
+    <a class="btn big" id="wa-us" href="https://wa.me/18687053555?text=Hi%2C%20I%20want%20help%20with%20my%20Google%20profile." target="_blank" rel="noopener">Message us on WhatsApp</a>
+    <p class="typed">Your message will say: <q id="typed">Hi, I want help with my Google profile.</q></p>
+  </section>
+</div>
+</main>
+
+<footer class="street">
+  <p>Last checked against Google: 6&nbsp;December&nbsp;2026</p>
+  <p>LimeLogic Media Lab, Trinidad and Tobago</p>
+  <p><a href="/">limelogicstudio.com</a> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a></p>
+  <p class="small">Google is a trademark of Google LLC. We are not part of Google.</p>
+</footer>
+
+<script src="/js/google-shop.js?v=20261207" defer></script>
+<script src="/js/google.js?v=20261207" defer></script>
+</body>
+</html>

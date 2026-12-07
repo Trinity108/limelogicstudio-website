@@ -1,0 +1,48 @@
+// Uses the page like a visitor and takes pictures.  node test_page.mjs <base> <token> <out folder>
+import { createRequire } from 'node:module';
+const { chromium } = createRequire('/Users/homebass/Projects/limelogic-style-swatches/package.json')('playwright');
+const [base, token, out] = process.argv.slice(2); let fails = 0;
+const ok = (n, y, i = '') => { if (!y) fails++; console.log(y ? 'PASS' : 'FAIL', n, i); };
+const br = await chromium.launch();
+const facts = p => p.evaluate(() => {
+  const small = [], tiny = [];
+  document.querySelectorAll('body *').forEach(e => { if (e.closest('svg') || !e.getClientRects().length) return; const own = [...e.childNodes].some(c => c.nodeType === 3 && c.textContent.trim()); if (own && parseFloat(getComputedStyle(e).fontSize) < 18) small.push(e.tagName + ':' + e.textContent.trim().slice(0, 20)); });
+  document.querySelectorAll('a,button,summary,label:has(input)').forEach(e => { const r = e.getBoundingClientRect(); if (r.width && !e.classList.contains('skip') && r.height < 42) tiny.push(Math.round(r.height) + ':' + e.textContent.trim().slice(0, 24)); });
+  return { wide: document.documentElement.scrollWidth - innerWidth, small, tiny, broken: [...document.images].filter(i => i.complete && !i.naturalWidth).length };
+});
+for (const [name, w, h, touch] of [['phone360', 360, 740, true], ['phone390', 390, 844, true], ['tablet', 820, 1180, true], ['laptop', 1366, 768, false], ['desk', 1920, 1080, false]]) {
+  const cx = await br.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: touch ? 2 : 1, hasTouch: touch, permissions: ['clipboard-read', 'clipboard-write'] });
+  const p = await cx.newPage(), errs = [], posts = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text())); p.on('request', r => { if (r.method() !== 'GET' || !r.url().startsWith(base) && !r.url().startsWith('data:') && !r.url().startsWith('blob:')) posts.push(r.url()); });
+  await p.goto(base + '/google/'); await p.waitForTimeout(900); await p.screenshot({ path: `${out}/${name}-1hero.png` });
+  const f = await facts(p); ok(name + ' no sideways scroll', f.wide <= 0, f.wide); ok(name + ' no text under 18 px', !f.small.length, f.small.join('|')); ok(name + ' tap targets', !f.tiny.length, f.tiny.join('|')); ok(name + ' pictures load', !f.broken);
+  const shot = async n => { await p.evaluate(() => document.getElementById('check').scrollIntoView({ behavior: 'instant' })); await p.waitForTimeout(2600); await p.screenshot({ path: `${out}/${name}-${n}.png` }); };
+  await shot('2dark');
+  const boxes = p.locator('#ticks input');
+  for (const i of [0, 2, 4, 6]) await boxes.nth(i).check();
+  ok(name + ' count', await p.textContent('#count') === '4 of 9', await p.textContent('#result')); await shot('3four');
+  const m4 = decodeURIComponent((await p.getAttribute('#wa-us', 'href')).split('text=')[1]); ok(name + ' message lists what is left', m4.includes('get verified') && !m4.includes('set my hours') && m4 === await p.textContent('#typed'));
+  for (const i of [1, 3, 5, 7, 8]) await boxes.nth(i).check();
+  await shot('4all'); ok(name + ' all nine', (await p.textContent('#result')).startsWith("All nine") && await p.isHidden('#finish'));
+  await boxes.nth(3).uncheck(); ok(name + ' one left', (await p.textContent('#result')).startsWith('One step left'), await p.textContent('#result'));
+  await p.fill('#wa-n', '868 555 0123'); ok(name + ' wa link', await p.textContent('#wa-l') === 'https://wa.me/18685550123');
+  await p.click('[data-copy=wa-l]'); ok(name + ' wa copied', await p.evaluate(() => navigator.clipboard.readText()) === 'https://wa.me/18685550123');
+  if (name === 'laptop') for (const [v, want] of [['5550123', '18685550123'], ['1-868-555-0123', '18685550123'], ['+1 (868) 555-0123', '18685550123'], ['+44 7700 900123', '447700900123'], ['00447700900123', '447700900123'], ['555', null], ['+1 868 555', null], ['', null]]) {
+    await p.fill('#wa-n', v); const vis = await p.isVisible('#wa-o'); ok('number ' + v, want ? await p.textContent('#wa-l') === 'https://wa.me/' + want : !vis); }
+  await p.fill('#wa-n', '868 555 0123');
+  await p.fill('#de-t', 'x'.repeat(760)); ok(name + ' over limit', (await p.textContent('#de-n')) === '760 of 750. Cut 10.');
+  await p.fill('#de-t', 'We make fresh juice. See www.shop.com'); ok(name + ' web address warning', (await p.textContent('#de-m')).length > 0);
+  await p.fill('#de-t', 'We make fresh juice and hot lunch, Monday to Friday.');
+  await p.locator('.chalk input').nth(1).check({ force: true }); ok(name + ' price picked', (await p.textContent('#typed')).includes('TT$950'));
+  for (const [n, s] of [['5tools', '.tools'], ['6prices', '.prices']]) { await p.locator(s).screenshot({ path: `${out}/${name}-${n}.png` }); }
+  await p.evaluate(() => scrollTo({ top: 1e6, behavior: 'instant' })); await p.waitForTimeout(300); await p.screenshot({ path: `${out}/${name}-7foot.png` });
+  ok(name + ' nothing sent anywhere', !posts.length, posts.join(' ')); ok(name + ' no errors', !errs.length, errs.join(' | '));
+  await p.goto(`${base}/google/c/${token}/`); await p.waitForTimeout(500); await p.screenshot({ path: `${out}/${name}-8guide.png` });
+  const g = await facts(p); ok(name + ' guide fits', g.wide <= 0 && !g.small.length && !g.tiny.length && !g.broken, JSON.stringify(g));
+  await p.click('[data-copy=sv1]'); ok(name + ' guide copy', (await p.evaluate(() => navigator.clipboard.readText())).startsWith('Hot lunch'));
+  const two = await p.evaluate(async () => { const [a, b] = ['#clip-2 video', '#clip-3 video'].map(s => document.querySelector(s)); a.muted = b.muted = true; await a.play(); await b.play(); await new Promise(r => setTimeout(r, 200)); const r = a.paused && !b.paused; b.pause(); return r; });
+  ok(name + ' guide plays one clip at a time', two); ok(name + ' guide no errors', !errs.length, errs.join(' | '));
+  await p.locator('#clip-5').screenshot({ path: `${out}/${name}-9guide5.png` });
+  if (name === 'phone360') { await p.goto(`${base}/google/c/nope/`); await p.screenshot({ path: `${out}/${name}-x-gone.png` }); }
+  await cx.close();
+}
+await br.close(); console.log('VERDICT', fails ? 'FAIL' : 'PASS', fails);

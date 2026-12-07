@@ -21,6 +21,22 @@ If you add a new public file or image, add it to the whitelist in `deploy.sh`.
 - **Do NOT run `wrangler deploy`.** That reads a Workers config and ships a redundant **Worker**, which is *not* the live site. A stray Worker created this way leaked raw `.git` on its `*.workers.dev` URL; it was deleted 2026-05-29. This project intentionally has **no `wrangler.jsonc`** — pass flags instead.
 - **Do NOT rely on `git push`.** Pages is not GitHub-connected, so pushing changes nothing on the live domain. (Pushing to keep the repo in sync is fine; it just doesn't deploy.)
 
+## /google/ and the private client guides
+
+`/google/` is public. `/google/c/<token>/` is one paying client's guide, served by `functions/`. This repo is public, so
+clips 2 to 9 and the client list stay outside it; `deploy.sh` copies them in and stops if they are missing.
+
+```bash
+python3 google-src/client.py add details.json   # prints the client's link
+python3 google-src/client.py off <token>        # switches one link off
+./deploy.sh                                     # nothing changes until this runs
+python3 google-src/test_links.py https://limelogicstudio.com <good-token> [off-token]
+```
+
+Never commit `private/` or `dist/`. After switching a client off, delete older deployments in Cloudflare: each old
+`*.pages.dev` deployment address keeps the list it was deployed with. Local test: `./deploy.sh --stage`, then
+`npx wrangler pages dev dist --port 8799 --compatibility-date=2026-05-01`.
+
 ## Bump the asset version when CSS or JS changes
 
 `css/` and `js/` are cached for a day at the Cloudflare edge (`_headers`). A deploy
