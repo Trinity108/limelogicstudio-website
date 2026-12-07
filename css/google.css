@@ -138,19 +138,61 @@ summary{cursor:pointer;padding:8px 0;text-decoration:underline;text-underline-of
 .street :focus-visible{outline-color:#fff}
 .small{font-size:18px}
 
-/* the private client guide */
-.guide-top{background:radial-gradient(circle at calc(100% - 92px) 68px,#F4F0DC 0 34px,#4A5C9A 35px 52px,transparent 53px),#2A4687 url('../assets/google/hills-v1.svg') 50% 100%/auto min(46%,460px) repeat-x;color:#fff}
-.guide-top .top{max-width:1100px;margin:auto}
-.guide-top .in{padding:34px var(--pad) 72px;max-width:1100px;margin:auto;display:grid;gap:16px}
-.guide-top h1{font-size:clamp(1.9rem,5.6vw,3.6rem);overflow-wrap:anywhere}
-.steps{list-style:none;margin:0 auto;padding:20px var(--pad) 40px;max-width:1100px;display:grid;gap:56px}
-.steps>li{display:grid;gap:18px;scroll-margin-top:20px}
-.steps h2{font-size:clamp(1.5rem,3.6vw,2.3rem)}
-.paste{background:var(--paper);border:10px solid var(--trim);outline:3px solid #D9BE86;border-radius:6px;padding:clamp(18px,3vw,30px);display:grid;gap:14px;justify-items:start}
-.paste .txt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1rem;width:100%}
-.paste ol{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:16px}
-.paste ol li{display:grid;gap:10px;justify-items:start;border-top:2px dashed #D9BE86;padding-top:16px}
-.help{font-weight:700;display:inline-block;padding:10px 0;text-underline-offset:4px;justify-self:start}
+/* the private client guide: one step on screen at a time */
+.guide{background:var(--street)}
+.gbar{display:flex;align-items:center;gap:12px 28px;flex-wrap:wrap;background:var(--navy);padding:12px var(--pad)}
+.gbar>a{background:#F5F5F0;border-radius:12px;padding:8px 12px}
+.gbar img{width:112px;height:auto}
+.gbar nav{flex:1 1 520px}
+.rail{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(4px,1vw,12px)}
+.rail a{display:grid;place-items:center;height:48px;border-radius:12px;background:#1B3A55;color:#fff;font-weight:800;text-decoration:none}
+.rail a.did{background:var(--lime);color:var(--navy)}
+.rail a[aria-current]{background:#fff;color:var(--navy)}
+.gbar :focus-visible{outline-color:#fff}
+.room{background:repeating-linear-gradient(180deg,var(--pink) 0 57px,#F19FB0 57px 60px)}
+.guide .scene{position:relative}
+.guide h1:focus,.guide h2:focus{outline:none;box-shadow:none}
+.guide .board h1{font-size:clamp(1.9rem,4vw,3rem)}
+.guide .board .btn{justify-self:start}
+.guide .board .help{color:#fff}
+.step{display:grid;gap:18px;padding:22px var(--pad) 30px}
+.step h2{font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:14px}
+.step .frame{padding:8px;border-radius:16px}
+.step .sound{left:22px;top:22px;min-height:64px;font-size:1.1rem}
+.side{display:grid;gap:14px;align-content:start}
+.side details{background:var(--paper);border-radius:12px;padding:10px 20px}
+.side details p{padding-bottom:10px}
+.paste{background:var(--paper);border:8px solid var(--trim);outline:3px solid #D9BE86;border-radius:6px;padding:18px}
+.paste h3{font-size:1.2rem}
+.paste ol{list-style:none;margin:12px 0 0;padding:0;display:grid}
+.paste li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;border-top:2px dashed #D9BE86;padding:14px 0}
+.paste li:last-child{padding-bottom:4px}
+.paste .txt{flex:1 1 200px;white-space:pre-wrap;overflow-wrap:anywhere}
+.paste .btn{min-height:50px;padding:8px 22px}
+.paste li.did .txt::before{content:'✓ ';font-weight:800;color:#4C700D}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.act .done{font-size:1.15rem;min-height:64px;padding-inline:34px}
+.help{font-weight:700;display:inline-block;padding:10px 0;text-underline-offset:4px}
+.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.guide .street{padding-block:54px 24px}
+html:not(.js) :is(.guide .scene,#end,.act .btn,.step .sound){display:none}
+.js .guide .step,.js .guide .board{display:none}
+.js .guide[data-view=start] #start,.js .guide[data-view=end] #end{display:grid}
+.js .guide .step.on{display:grid}
+.guide[data-view=step] .scene{height:30svh;min-height:230px}
+@media(min-width:1000px){
+  .guide:not([data-view=step]) .room{display:grid}
+  .guide:not([data-view=step]) .scene{height:calc(100svh - 76px);min-height:600px}
+  .guide .board{padding:36px;gap:18px}
+  /* clip on the left; the shop and the words to paste on the right */
+  .js .guide[data-view=step] .room{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(400px,1fr);grid-template-rows:auto 1fr;gap:20px 32px;--sh:clamp(200px,34svh,320px);padding:20px var(--pad) 28px}
+  .js .guide .step.on{display:contents}
+  /* the Done button stays on the first screen */
+  .step .frame{max-width:max(480px,calc((100svh - 330px)*1.78))}
+  .guide[data-view=step] .scene{grid-area:1/2/3/3;height:var(--sh);min-height:0;border-radius:16px}
+  .watch{grid-area:1/1}.act{grid-area:2/1;align-self:start}.side{grid-area:1/2/3/3;margin-top:calc(var(--sh) + 20px)}
+}
+@media(max-width:560px){.act .btn{width:100%}.guide .board .btn{width:100%}.gbar nav{flex-basis:100%}.guide[data-view=step] .gbar>a{display:none}.guide[data-view=start] .scene{height:34svh;min-height:240px}}
 .gone{min-height:100svh;display:grid;place-content:center;justify-items:start;gap:20px;padding:var(--pad);background:var(--sky);color:#fff}
 .gone h1{font-size:clamp(2rem,6vw,3.8rem);max-width:12em}
 

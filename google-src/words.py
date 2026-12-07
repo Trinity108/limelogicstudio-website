@@ -8,4 +8,4 @@ import sys
 page = open(os.path.dirname(os.path.abspath(__file__)) + '/../google/index.html').read()
 clips = json.load(open(sys.argv[1]))
 assert sorted(map(int, clips)) == list(range(1, 10)), 'need all nine clips'
-print(json.dumps({'dir': sys.argv[2], 'checked': re.search(r'Last checked against Google: ([^<]+)<', page)[1].replace('&nbsp;', ' '), 'clips': clips}, ensure_ascii=False))
+print(json.dumps({'dir': sys.argv[2], 'checked': re.search(r'Last checked against Google: ([^<]+)<', page)[1].replace('&nbsp;', '\u00a0'), 'clips': clips}, ensure_ascii=False))

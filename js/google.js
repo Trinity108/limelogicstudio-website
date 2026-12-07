@@ -7,6 +7,7 @@ document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click'
   if (!text) { src.focus(); return; }
   let ok = true;
   try { await navigator.clipboard.writeText(text); } catch { const r = document.createRange(), s = getSelection(); if (src.select) src.select(); else { r.selectNodeContents(src); s.removeAllRanges(); s.addRange(r); } ok = document.execCommand('copy'); }
+  if (ok) b.closest('.paste li')?.classList.add('did'); // the client can see which ones they have used
   b.textContent = ok ? 'Copied' : 'Press and hold the text to copy it';
   setTimeout(() => { b.textContent = was; }, 2200);
 }));
@@ -77,7 +78,3 @@ if ($('de')) {
   };
   t.addEventListener('input', run); $('de').addEventListener('submit', e => e.preventDefault()); run();
 }
-
-// ── private guide: one clip plays at a time ──
-const guide = [...document.querySelectorAll('.steps video')];
-guide.forEach(v => v.addEventListener('play', () => guide.forEach(o => o !== v && o.pause())));

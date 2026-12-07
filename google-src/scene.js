@@ -75,12 +75,24 @@ const clock = () => performance.now() / 1000 + 20;
 // The whole shop, kites to pavement and LimeDroid with his speech bubble (x -60 to 1050), always fits in the part of the
 // scene the tick list does not cover. Any extra width shows more street.
 function view() { const r = box.getBoundingClientRect(); if (!r.width) return;
-  const b = document.querySelector('.board')?.getBoundingClientRect(), free = b && b.left > r.left + 200 ? b.left - r.left - 12 : r.width;
-  const k = Math.min(r.height / 1010, free / 1110), w = r.width / k, h = r.height / k, x = 495 - free / k / 2;
+  const b = [...document.querySelectorAll('.board')].map(e => e.getBoundingClientRect()).find(e => e.width), free = b && b.left > r.left + 200 ? b.left - r.left - 12 : r.width;
+  const k = Math.min(r.height / 1010, free / 1110), w = r.width / k, h = r.height / k, x = Math.max(-250, 495 - free / k / 2); // the drawn street starts at -250
   svgEl.setAttribute('viewBox', `${x.toFixed(0)} ${(950 - h).toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}`); }
 function loop(ms) { raf = seen && !still.matches && !document.hidden ? requestAnimationFrame(loop) : 0; if (ms - prev < 30) return; prev = ms; draw(clock()); }
 const wake = () => { if (still.matches) { part.forEach(p => { p.t = -99; }); BIRDS.forEach(o => { o.t1 = -99; }); lastTick = joy = -99; draw(40, true); } else if (!raf && seen) raf = requestAnimationFrame(loop); };
 window.Shop = {
+  view,
+  // the client's own name on the sign: one line, or two when the name is long. The juice logo and juice board are not theirs, so they go.
+  async name(raw) { const name = raw.trim().toUpperCase(); try { await document.fonts.load('62px Anton', name); } catch { /* falls back to the next font */ }
+    const signs = [...svg.querySelectorAll('text')].filter(e => e.textContent === 'YOUR SHOP'), w = name.split(/\s+/);
+    signs.forEach(e => { const fit = lines => { e.replaceChildren(...lines.map(l => { const s = document.createElementNS(NS, 'tspan'); s.textContent = l; return s; })); set(e, { 'font-size': 60, 'letter-spacing': 2 }); return Math.min(/[^\x00-\x7f]/.test(name) ? 48 : 60, 60 * 350 / Math.max(...[...e.children].map(s => s.getComputedTextLength()))); };
+      let z = fit([name]), two = false; if (z < 40 && w.length > 1) { const cut = w.slice(1).map((_, i) => [w.slice(0, i + 1).join(' '), w.slice(i + 1).join(' ')]).sort((a, b) => Math.max(a[0].length, a[1].length) - Math.max(b[0].length, b[1].length))[0], z2 = Math.min(33, fit(cut)); if (z2 > z) { z = z2; two = true; } else z = fit([name]); }
+      set(e, { 'font-size': z.toFixed(1), 'letter-spacing': (2 * z / 60).toFixed(2) }); [...e.children].forEach((s, i) => set(s, { x: 350, y: (346 + z * .43 + (two ? (i - .5) * 36 : 0)).toFixed(1) }));
+      if (e.getAttribute('fill') === 'none') set(e, { fill: '#2A2430', stroke: 'none' }); });
+    [...W2.sign.children].forEach(e => { if (e.tagName === 'g') show(e, false); });
+    const board = [...W2.ch.querySelectorAll('text')]; ['COME', 'IN', 'We are on', 'Google'].forEach((x, i) => { if (board[i]) board[i].textContent = x; }); draw(clock(), true); },
+  // parts already done when a client comes back: no replay, they are just there
+  start(list) { part.forEach((p, i) => { p.on = list.includes(i); p.t = -99; }); BIRDS.forEach((o, k) => { o.on = k < list.length; o.t1 = -99; }); draw(clock(), true); },
   set(i, on) { const t = clock(); part[i].on = on; part[i].t = t; if (on) lastTick = t; const n = part.filter(p => p.on).length; if (n === 9) joy = t;
     BIRDS.forEach((o, k) => { const want = k < n; if (want && !o.on) o.t1 = t + 1.1; o.on = want; }); wake(); },
   // for pictures: everything settled

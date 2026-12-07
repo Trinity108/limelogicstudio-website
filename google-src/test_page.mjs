@@ -36,12 +36,23 @@ for (const [name, w, h, touch] of [['phone360', 360, 740, true], ['phone390', 39
   for (const [n, s] of [['5tools', '.tools'], ['6prices', '.prices']]) { await p.locator(s).screenshot({ path: `${out}/${name}-${n}.png` }); }
   await p.evaluate(() => scrollTo({ top: 1e6, behavior: 'instant' })); await p.waitForTimeout(300); await p.screenshot({ path: `${out}/${name}-7foot.png` });
   ok(name + ' nothing sent anywhere', !posts.length, posts.join(' ')); ok(name + ' no errors', !errs.length, errs.join(' | '));
-  await p.goto(`${base}/google/c/${token}/`); await p.waitForTimeout(500); await p.screenshot({ path: `${out}/${name}-8guide.png` });
-  const g = await facts(p); ok(name + ' guide fits', g.wide <= 0 && !g.small.length && !g.tiny.length && !g.broken, JSON.stringify(g));
-  await p.click('[data-copy=sv1]'); ok(name + ' guide copy', (await p.evaluate(() => navigator.clipboard.readText())).startsWith('Hot lunch'));
-  const two = await p.evaluate(async () => { const [a, b] = ['#clip-2 video', '#clip-3 video'].map(s => document.querySelector(s)); a.muted = b.muted = true; await a.play(); await b.play(); await new Promise(r => setTimeout(r, 200)); const r = a.paused && !b.paused; b.pause(); return r; });
-  ok(name + ' guide plays one clip at a time', two); ok(name + ' guide no errors', !errs.length, errs.join(' | '));
-  await p.locator('#clip-5').screenshot({ path: `${out}/${name}-9guide5.png` });
+  await p.goto(`${base}/google/c/${token}/`); await p.waitForTimeout(900); await p.screenshot({ path: `${out}/${name}-8start.png` });
+  const chk = async w => { const g = await facts(p); ok(`${name} guide ${w} fits`, g.wide <= 0 && !g.small.length && !g.tiny.length && !g.broken, JSON.stringify(g)); }; await chk('start');
+  ok(name + ' guide opens on the start screen', await p.isVisible('#start') && !(await p.locator('.step:visible').count()));
+  await p.click('#begin'); const on = n => p.locator(`#clip-${n}`); const press = n => on(n).locator('.done').click();
+  await p.waitForTimeout(300); ok(name + ' guide step 1 only', await p.locator('.step .done:visible').count() === 1); await press(1);
+  await p.waitForTimeout(200); ok(name + ' guide done brings step 2', await on(2).locator('.done').isVisible()); await on(2).locator('.skip-step').click(); await press(3); await press(4);
+  await p.waitForTimeout(2400); await p.screenshot({ path: `${out}/${name}-9step5.png`, fullPage: true }); await chk('step 5');
+  if (w >= 1000) ok(name + ' guide step 5 buttons on the first screen', await on(5).locator('.done').evaluate(e => e.getBoundingClientRect().bottom <= innerHeight), await on(5).locator('.done').evaluate(e => [Math.round(e.getBoundingClientRect().bottom), innerHeight].join('/')));
+  await p.click('[data-copy=sv1]'); ok(name + ' guide copy', (await p.evaluate(() => navigator.clipboard.readText())).startsWith('Hot lunch') && await p.locator('.paste li.did').count() === 1);
+  await on(5).locator('.sound').click(); await p.waitForTimeout(900); ok(name + ' guide clip plays', await on(5).locator('video').evaluate(v => !v.paused && v.currentTime > 0));
+  await p.click('.rail li:nth-child(6) a'); await p.waitForTimeout(300); ok(name + ' guide leaving a step stops its clip', await on(5).locator('video').evaluate(v => v.paused)); await p.screenshot({ path: `${out}/${name}-9step6.png` });
+  await p.goBack(); await p.waitForTimeout(200); ok(name + ' guide back button works', await on(5).locator('.done').isVisible());
+  await p.goto(`${base}/google/`); await p.goto(`${base}/google/c/${token}/`); await p.waitForTimeout(400); ok(name + ' guide remembers, lands on skipped step 2', await on(2).locator('.done').isVisible() && await p.locator('.rail .did').count() === 3);
+  await press(2); for (const n of [5, 6, 7, 8, 9]) await press(n); await p.waitForTimeout(3200); ok(name + ' guide ends open', await p.isVisible('#end') && await p.locator('.rail .did').count() === 9);
+  if (w >= 1000) ok(name + ' guide end panel clear of LimeDroid', await p.evaluate(() => Shop.droid.g.getBoundingClientRect().right < document.querySelector('#end').getBoundingClientRect().left + 20)); await p.screenshot({ path: `${out}/${name}-9end.png` }); await chk('end');
+  await p.click('.rail li:nth-child(3) a'); await on(3).locator('.skip-step').click(); ok(name + ' guide can un-tick', await p.locator('.rail .did').count() === 8);
+  ok(name + ' guide no errors', !errs.length, errs.join(' | '));
   if (name === 'phone360') { await p.goto(`${base}/google/c/nope/`); await p.screenshot({ path: `${out}/${name}-x-gone.png` }); }
   await cx.close();
 }
