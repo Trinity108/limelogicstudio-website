@@ -10,7 +10,7 @@ const SAFE = { 'X-Robots-Tag': 'noindex, nofollow, noarchive', 'Referrer-Policy'
 
 const page = (title, body, attrs = '', scripts = []) => `<!doctype html><html lang="en-TT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#0D1B2A">
-<link rel="icon" href="/assets/images/favicon.ico"><link rel="stylesheet" href="/css/google.css?v=20261207"><script>document.documentElement.className='js'</script></head><body${attrs}>${body}${scripts.map(f => `<script src="/js/${f}.js?v=20261207" defer></script>`).join('')}</body></html>`;
+<link rel="icon" href="/assets/images/favicon.ico"><link rel="stylesheet" href="/css/google.css?v=20261208"><script>document.documentElement.className='js'</script></head><body${attrs}>${body}${scripts.map(f => `<script src="/js/${f}.js?v=20261208" defer></script>`).join('')}</body></html>`;
 const html = (status, title, body, attrs, scripts) => new Response(page(title, body, attrs, scripts), { status, headers: { ...SAFE, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-store' } });
 const gone = () => html(404, 'This link is not working', `<main class="gone"><h1>This link is not working.</h1><p>Check that you opened the whole link we sent you. Still stuck? Message us and we'll send it again.</p><a class="btn" href="${wa('Hi, my Google guide link is not working.')}">Message us on WhatsApp</a></main>`);
 
@@ -31,12 +31,12 @@ function guide(c) {
 <button class="sound" type="button"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>Watch</button></div></div>
 <div class="side">${x}<details${x ? '' : ' open'}><summary>Read what it says</summary><p>${esc(g.words)}</p></details></div>
 <div class="act"><button class="btn done" type="button">Done, next step</button><button class="btn plain skip-step" type="button">Skip for now</button><a class="help" href="${wa(`Hi, I'm stuck on clip ${n}, ${g.title}.`)}" target="_blank" rel="noopener">Stuck? Message us</a></div></section>`; }).join('');
-  return html(200, `Google guide for ${c.name}`, `<header class="gbar"><a href="#start"><img src="/assets/google/logo-v1.webp" width="458" height="184" alt="LimeLogic Media Lab, start of your guide"></a><nav aria-label="Steps"><ol class="rail">${rail}</ol></nav></header>
+  return html(200, `Google guide for ${c.name}`, `${c.demo ? '<p class="demo"><b>DEMO</b> This is a sample. Yours will have your own business name and words.</p>' : ''}<header class="gbar"><a href="#start"><img src="/assets/google/logo-v1.webp" width="458" height="184" alt="LimeLogic Media Lab, start of your guide"></a><nav aria-label="Steps"><ol class="rail">${rail}</ol></nav></header>
 <main class="room"><div class="scene" aria-hidden="true"><svg id="shop" preserveAspectRatio="xMidYMax slice"></svg></div>
 <section class="board" id="start"><h1 tabindex="-1">Let's open your shop on Google.</h1><p>Nine short steps. Watch the clip, do it on Google, then press Done. Your shop opens as you go.</p><p>Use a computer. You can stop any time and come back on the same computer.</p><a class="btn" id="begin" href="#clip-1">Start step 1</a><p class="small">This link is only for ${esc(c.name)}. Please don't share it.</p></section>
 <section class="board" id="end"><h1 tabindex="-1">You're open!</h1><p>All nine steps are done. Search for ${esc(c.name)} and see what your customers see. Some changes take a few days to show.</p><a class="btn" href="https://www.google.com/search?q=${encodeURIComponent(c.name)}" target="_blank" rel="noopener">Search my business</a><a class="help" href="${wa('Hi, I finished all nine steps. Can you check my Google profile?')}" target="_blank" rel="noopener">Ask us to look at it</a></section>
 ${steps}</main><p class="said" id="said" role="status"></p>
-<footer class="street"><p>Last checked against Google: ${esc(GUIDE.checked)}</p></footer>`, ` class="guide" data-view="start" data-name="${esc(c.name)}"`, ['google-shop', 'google', 'google-guide']);
+<footer class="street"><p>Last checked against Google: ${esc(GUIDE.checked)}</p></footer>`, ` class="guide${c.demo ? ' is-demo' : ''}" data-view="start" data-name="${esc(c.name)}"`, ['google-shop', 'google', 'google-guide']);
 }
 
 // iPhones only play video when the server answers byte ranges, so answer them here whatever the asset store does.

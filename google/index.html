@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/ClashDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/DMSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/google.css?v=20261207">
+<link rel="stylesheet" href="/css/google.css?v=20261208">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -53,6 +53,7 @@
 </section>
 
 <section class="check" id="check" aria-labelledby="check-h">
+  <p class="why" id="why" role="status">Tick a box. See what it does for you.</p>
   <div class="scene" aria-hidden="true"><svg id="shop" preserveAspectRatio="xMidYMax slice"></svg></div>
   <form class="board" id="ticks">
     <div class="board-top">
@@ -62,17 +63,17 @@
     <h2 id="check-h">Is your shop open on Google?</h2>
     <p>Search your business name on Google. Tick what you see.</p>
     <ol>
-      <li><label><input type="checkbox" value="1" data-left="open my profile"><span>Your business comes up</span></label></li>
-      <li><label><input type="checkbox" value="2" data-left="get verified"><span>Google has verified that it's yours</span></label></li>
-      <li><label><input type="checkbox" value="3" data-left="set my hours"><span>Your hours are right</span></label></li>
-      <li><label><input type="checkbox" value="4" data-left="logo and cover photo"><span>Your logo and cover photo are up</span></label></li>
-      <li><label><input type="checkbox" value="5" data-left="add my services"><span>Your services are listed</span></label></li>
-      <li><label><input type="checkbox" value="6" data-left="add my description"><span>Your description is filled in</span></label></li>
-      <li><label><input type="checkbox" value="7" data-left="add my WhatsApp"><span>People can WhatsApp you from Google</span></label></li>
-      <li><label><input type="checkbox" value="8" data-left="link my social pages"><span>Your social pages are linked</span></label></li>
-      <li><label><input type="checkbox" value="9" data-left="WhatsApp in my bios"><span>Your WhatsApp is in your social bios</span></label></li>
+      <li><label><input type="checkbox" value="1" data-left="open my profile" data-do="open your profile" data-so="people who hear your name can find you"><span>Your business comes up</span></label></li>
+      <li><label><input type="checkbox" value="2" data-left="get verified" data-do="get verified" data-so="your changes show on Google"><span>Google has verified that it's yours</span></label></li>
+      <li><label><input type="checkbox" value="3" data-left="set my hours" data-do="set your hours" data-so="people know you're open before they drive out"><span>Your hours are right</span></label></li>
+      <li><label><input type="checkbox" value="4" data-left="logo and cover photo" data-do="add your logo and cover photo" data-so="they know what to look for when they reach"><span>Your logo and cover photo are up</span></label></li>
+      <li><label><input type="checkbox" value="5" data-left="add my services" data-do="add your services" data-so="they see you have what they want"><span>Your services are listed</span></label></li>
+      <li><label><input type="checkbox" value="6" data-left="add my description" data-do="add your description" data-so="they know what you do before they call"><span>Your description is filled in</span></label></li>
+      <li><label><input type="checkbox" value="7" data-left="add my WhatsApp" data-do="add your WhatsApp" data-so="they message you straight from Google"><span>People can WhatsApp you from Google</span></label></li>
+      <li><label><input type="checkbox" value="8" data-left="link my social pages" data-do="link your social pages" data-so="one tap shows them your work"><span>Your social pages are linked</span></label></li>
+      <li><label><input type="checkbox" value="9" data-left="WhatsApp in my bios" data-do="put your WhatsApp in your bios" data-so="people who like your post can message you"><span>Your WhatsApp is in your social bios</span></label></li>
     </ol>
-    <div class="result" id="result" role="status"><p><b>Your shop is still dark.</b> Tick the first thing you have.</p></div>
+    <div class="result" id="result"><p><b>Your shop is still dark.</b> Tick the first thing you have.</p></div>
     <a class="btn" id="finish" href="#finish-it" hidden>See two ways to finish it</a>
   </form>
 </section>
@@ -95,9 +96,18 @@
       </form>
       <form class="tool" id="de">
         <h3>Write your description</h3>
-        <p>Say what you sell, where you are and how to order. Google stops you at 750 characters.</p>
+        <p>Say what you do, where you are and how to reach you. Google stops you at 750 characters.</p>
+        <fieldset class="kinds" id="kinds">
+          <legend>Pick your business for an example</legend>
+          <label><input type="radio" name="kind" value="food"><span>Food</span></label>
+          <label><input type="radio" name="kind" value="salon"><span>Salon</span></label>
+          <label><input type="radio" name="kind" value="shop"><span>Shop</span></label>
+          <label><input type="radio" name="kind" value="mechanic"><span>Mechanic</span></label>
+          <label><input type="radio" name="kind" value="services"><span>Services</span></label>
+        </fieldset>
+        <div class="eg" id="eg" hidden><p id="eg-t" aria-live="polite"></p><button class="btn plain" id="eg-use" type="button">Use this example</button></div>
         <label for="de-t">Your description</label>
-        <textarea id="de-t" rows="7" aria-describedby="de-n de-m" placeholder="We make fresh juice and hot lunch, Monday to Friday, 9 to 5. Having a party? Order juice and food trays two days ahead. Message us on WhatsApp, or pass by the shop."></textarea>
+        <textarea id="de-t" rows="9" aria-describedby="de-n de-m" placeholder="Type your own words here, or start from an example."></textarea>
         <div class="meter" aria-hidden="true"><i id="de-b"></i></div>
         <p class="num" id="de-n">0 of 750</p>
         <p class="msg" id="de-m" role="status"></p>
@@ -112,6 +122,10 @@
 
   <section class="prices" id="finish-it" aria-labelledby="prices-h">
     <h2 id="prices-h">Two ways to finish it</h2>
+    <figure class="proof">
+      <b>70%</b>
+      <figcaption>Google says customers are 70% more likely to visit a business with a complete profile. <a href="https://support.google.com/business/answer/10515606?hl=en" target="_blank" rel="noopener">Read it on Google</a></figcaption>
+    </figure>
     <form id="pick">
       <label class="chalk">
         <input type="radio" name="way" value="you">
@@ -147,7 +161,7 @@
   <p class="small">Google is a trademark of Google LLC. We are not part of Google.</p>
 </footer>
 
-<script src="/js/google-shop.js?v=20261207" defer></script>
-<script src="/js/google.js?v=20261207" defer></script>
+<script src="/js/google-shop.js?v=20261208" defer></script>
+<script src="/js/google.js?v=20261208" defer></script>
 </body>
 </html>
