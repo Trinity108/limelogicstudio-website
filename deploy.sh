@@ -10,7 +10,7 @@ rm -rf dist
 mkdir -p dist/assets/images
 
 # Pages + config
-cp index.html privacy.html terms.html 404.html _headers dist/
+cp index.html privacy.html terms.html 404.html _headers robots.txt sitemap.xml dist/
 
 # Styles, scripts, fonts, video, portfolio media
 cp -R css js dist/

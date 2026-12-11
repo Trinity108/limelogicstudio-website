@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /google/c/
+Disallow: /google/guide-files/
+
+Sitemap: https://limelogicstudio.com/sitemap.xml

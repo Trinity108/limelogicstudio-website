@@ -10,3 +10,11 @@
 
 /js/*
   Cache-Control: public, max-age=86400
+
+# Keep the pages.dev addresses out of search results. Only limelogicstudio.com should rank.
+# Branch previews (x.limelogicstudio-website.pages.dev) still load, they are just not indexed.
+https://limelogicstudio-website.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.limelogicstudio-website.pages.dev/*
+  X-Robots-Tag: noindex

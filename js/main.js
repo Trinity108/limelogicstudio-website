@@ -24,7 +24,7 @@ var SERVICES = [
     deliverables: ['Brand positioning + messaging', 'Logo system + visual identity', 'Brand guidelines document'],
     whoFor: 'New businesses and brands that have outgrown their current look.',
     retainer: false,
-    pricingTTD: 'From TTD 8,100',
+    pricingTTD: 'From TT$8,100',
   },
   {
     n: '02',
@@ -33,7 +33,7 @@ var SERVICES = [
     deliverables: ['12 posts / month incl. 4 reels', 'Instagram + Facebook, scheduled', 'Monthly report + 30-min call'],
     whoFor: 'Brands that need to show up consistently on social without managing it themselves.',
     retainer: true,
-    pricingTTD: 'From TTD 4,050 / mo',
+    pricingTTD: 'From TT$4,050 / mo',
   },
   {
     n: '03',
@@ -42,7 +42,7 @@ var SERVICES = [
     deliverables: ['Conversion-focused design + copywriting', 'Mobile-first, SEO-ready build', 'Cloudflare Pages deploy + handoff'],
     whoFor: 'Businesses with a story to tell and a website that does not tell it.',
     retainer: false,
-    pricingTTD: 'From TTD 8,000',
+    pricingTTD: 'From TT$8,000',
   },
   {
     n: '04',
@@ -51,7 +51,7 @@ var SERVICES = [
     deliverables: ['AI imagery + composites', 'Brand reels + promo videos', 'Social cuts (9:16 + 1:1), launch-ready'],
     whoFor: 'Product launches, seasonal campaigns, and moments that cannot wait three weeks.',
     retainer: false,
-    pricingTTD: 'From TTD 4,000',
+    pricingTTD: 'From TT$4,000',
   },
   {
     n: '05',
@@ -60,7 +60,7 @@ var SERVICES = [
     deliverables: ['3 platforms, 8 reels / month', '2 story reels voiced in-studio', 'Bi-weekly calls + competitor summary', '1 paid campaign set up'],
     whoFor: 'Brands ready to treat marketing as infrastructure — not a one-off project.',
     retainer: true,
-    pricingTTD: 'From TTD 11,500 / mo',
+    pricingTTD: 'From TT$11,500 / mo',
   },
 ];
 
