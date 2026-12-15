@@ -30,6 +30,10 @@ for f in og-image.jpg \
   cp "assets/images/$f" dist/assets/images/
 done
 
+# /blog/: index + article pages, and their hero images (jpg, webp, og crops)
+cp -R blog dist/
+cp -R assets/images/blog dist/assets/images/
+
 # /google/: the public page, then the private guide. This repo is public, so the client list and clips 2 to 9
 # live outside it and are only put in place here. Missing files stop the deploy (it would break clients' links).
 GUIDE="${GOOGLE_GUIDE:-/Users/homebass/Projects/limelogic-google-profile-guide/web}"
