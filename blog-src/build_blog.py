@@ -10,9 +10,9 @@ SITE = Path(sys.argv[2])
 ORIGIN = "https://limelogicstudio.com"
 WA = "https://wa.me/18687053555"
 CAL = "https://cal.com/limelogicstudio/discovery-call"
-CSSV = "20261214"
-PUBLISHED = "2026-12-15"
-PUBLISHED_HUMAN = "15 Dec 2026"
+CSSV = "20261214b"
+PUBLISHED = "2026-12-14"
+PUBLISHED_HUMAN = "14 Dec 2026"
 
 ARTICLES = [
     dict(file="01-google-maps-trinidad.md", slug="google-maps-business-trinidad", img="google-maps-hero", og="google-maps-hero-og.jpg", ogw=1200, ogh=630,
@@ -122,45 +122,108 @@ def head(title, desc, canonical, og_img, ogw, ogh, og_alt, og_type, jsonld):
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png" />
 <link rel="preload" href="/assets/fonts/ClashDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/DMSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css?v=20261211" />
 <link rel="stylesheet" href="/css/blog.css?v={CSSV}" />
 {ld}
 </head>
 <body class="blog">
 <a class="skip-link" href="#main-content">Skip to content</a>
-<header class="bnav">
-  <a class="bnav-brand" href="/"><img src="/assets/images/logo-symbol.png" width="32" height="32" alt="" />LimeLogic<span>Studio</span></a>
-  <nav aria-label="Main">
-    <ul class="bnav-links">
-      <li class="hide-sm"><a href="/#work">Work</a></li>
-      <li class="hide-sm"><a href="/#services">Services</a></li>
-      <li><a href="/blog/" aria-current="{'page' if og_type == 'website' else 'false'}">Blog</a></li>
-      <li class="hide-sm"><a href="/#contact">Contact</a></li>
-    </ul>
-  </nav>
-  <a class="bnav-cta" href="{WA}" target="_blank" rel="noopener">WhatsApp us &#8594;</a>
-</header>
+<!-- Same nav markup and classes as the homepage (css/style.css). -->
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="/">
+    <img class="logo-mark" src="/assets/images/logo-symbol.png" alt="LimeLogic symbol" />
+    LimeLogic<span style="color:var(--muted);font-weight:500;margin-left:6px">Studio</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/#services">Services</a></li>
+    <li><a href="/#proof">Proof</a></li>
+    <li><a href="/blog/" class="is-current"{' aria-current="page"' if og_type == 'website' else ''}>Blog</a></li>
+    <li><a href="/#contact">Contact</a></li>
+  </ul>
+  <a class="cta nav-cta" href="{CAL}" target="_blank" rel="noopener">Book a Call &#8594;</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
 '''
 
 
-FOOTER = f'''<footer class="bfoot">
-  <p class="bfoot-mark">We Got the <em>Juice.</em></p>
-  <nav class="bfoot-links" aria-label="Footer">
-    <a href="/">Home</a>
-    <a href="/blog/">Blog</a>
-    <a href="/google/">Free Google check</a>
-    <a href="https://start.limelogicstudio.com/fix" target="_blank" rel="noopener">Fix Kit</a>
-    <a href="{WA}" target="_blank" rel="noopener">WhatsApp 705-3555</a>
-    <a href="mailto:hello@limelogicstudio.com">hello@limelogicstudio.com</a>
-  </nav>
-  <nav class="bfoot-social" aria-label="LimeLogic Studio on social media">
-    <a href="https://www.instagram.com/limelogicstudio" target="_blank" rel="noopener">Instagram</a>
-    <a href="https://www.facebook.com/limelogicstudio" target="_blank" rel="noopener">Facebook</a>
-    <a href="https://www.tiktok.com/@limelogicstudio" target="_blank" rel="noopener">TikTok</a>
-    <a href="https://www.youtube.com/@limelogicstudio" target="_blank" rel="noopener">YouTube</a>
-    <a href="https://share.google/BtRUfwvGhcZmtEXvt" target="_blank" rel="noopener">Google</a>
-  </nav>
-  <p class="bfoot-legal">&#169; 2026 LimeLogic Media Lab &#183; Port of Spain, Trinidad and Tobago &#183; <a href="/privacy.html">Privacy</a> &#183; <a href="/terms.html">Terms</a></p>
+# Same footer markup and classes as the homepage, without the contact form (it lives on the homepage).
+FOOTER = f'''<footer class="footer">
+  <h2 class="wordmark">
+    We Got<br>the <em>Juice<span class="dot"></span></em>
+  </h2>
+
+  <div class="contact-block">
+    <div class="contact-lede">
+      <div class="eyebrow" style="margin-bottom:16px">
+        <span class="dot"></span>
+        <span>/ CONTACT</span>
+        <span class="rule"></span>
+      </div>
+      <h3>Start a <em>project.</em></h3>
+      <p>We review every brief personally and reply within one working day. Tell us what you&#8217;re building and what good looks like.</p>
+      <div class="cta-block-btns" style="justify-content:flex-start;margin:0 0 28px">
+        <a class="btn btn-lime" href="{WA}" target="_blank" rel="noopener">WhatsApp Us &#8594;</a>
+        <a class="btn btn-ghost" href="/#contact">Send a brief</a>
+      </div>
+      <div class="meta">
+        <div><b>Email.</b> <a href="mailto:hello@limelogicstudio.com">hello@limelogicstudio.com</a></div>
+        <div><b>Studio.</b> Port of Spain, Trinidad &amp; Tobago</div>
+        <div><b>Hours.</b> Mon&#8211;Fri &#183; 9:00&#8211;18:00 AST</div>
+        <div><b>WhatsApp.</b> <a href="{WA}" target="_blank" rel="noopener">705-3555</a></div>
+      </div>
+      <div class="free-tools">
+        <span class="free-tools-label">Free tools</span>
+        <a href="https://limelogic-ai-audit.pages.dev" target="_blank" rel="noopener">Caribbean Business AI Audit &#8594;</a>
+        <a href="https://hooks.limelogicstudio.com" target="_blank" rel="noopener">Trini Hook Generator &#8594;</a>
+        <a href="/google/">Can customers find you on Google? &#8594;</a>
+      </div>
+      <nav class="social-links" aria-label="LimeLogic Studio on social media">
+        <a href="https://www.instagram.com/limelogicstudio" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/limelogicstudio" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.tiktok.com/@limelogicstudio" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.youtube.com/@limelogicstudio" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://share.google/BtRUfwvGhcZmtEXvt" target="_blank" rel="noopener">Google</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="legal">
+    <span>&#169; 2026 LimeLogic Media Lab</span>
+    <span>Made in T&amp;T &#183; Deployed on Cloudflare</span>
+    <span>
+      <a href="/blog/" style="color:inherit;text-decoration:none">Blog</a>
+      &#183;
+      <a href="/privacy.html" style="color:inherit;text-decoration:none">Privacy</a>
+      &#183;
+      <a href="/terms.html" style="color:inherit;text-decoration:none">Terms</a>
+    </span>
+  </div>
 </footer>
+
+<!-- Mobile menu: same markup as the homepage, a direct child of body. -->
+<div class="mobile-menu" id="mobileMenu">
+  <div class="mm-inner">
+    <ul>
+      <li style="transition-delay:0ms"><a href="/#work"><span class="mm-num">01</span><span class="mm-label">Work</span><span class="mm-arrow">&#8594;</span></a></li>
+      <li style="transition-delay:60ms"><a href="/#services"><span class="mm-num">02</span><span class="mm-label">Services</span><span class="mm-arrow">&#8594;</span></a></li>
+      <li style="transition-delay:120ms"><a href="/#proof"><span class="mm-num">03</span><span class="mm-label">Proof</span><span class="mm-arrow">&#8594;</span></a></li>
+      <li style="transition-delay:180ms"><a href="/#process"><span class="mm-num">04</span><span class="mm-label">Process</span><span class="mm-arrow">&#8594;</span></a></li>
+      <li style="transition-delay:240ms"><a href="/blog/"><span class="mm-num">05</span><span class="mm-label">Blog</span><span class="mm-arrow">&#8594;</span></a></li>
+      <li style="transition-delay:300ms"><a href="/#contact"><span class="mm-num">06</span><span class="mm-label">Contact</span><span class="mm-arrow">&#8594;</span></a></li>
+    </ul>
+    <div class="mm-foot">
+      <a class="cta" href="{CAL}" target="_blank" rel="noopener" style="background:var(--lime);color:#0A0A0A">Book a Discovery Call &#8594;</a>
+      <div class="mm-meta">
+        <a href="mailto:hello@limelogicstudio.com">hello@limelogicstudio.com</a>
+        <span>Port of Spain &#183; TT</span>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/js/blog.js?v={CSSV}" defer></script>
 </body>
 </html>
 '''
@@ -209,7 +272,7 @@ def build_article(a, others):
     hero_url = f'{ORIGIN}/assets/images/blog/{a["img"]}.jpg'
     ld = [
         {"@context": "https://schema.org", "@type": "BlogPosting", "headline": h1, "description": fm["meta_description"],
-         "image": [hero_url], "author": AUTHOR, "publisher": PUBLISHER, "datePublished": PUBLISHED, "dateModified": fm.get("last_checked", PUBLISHED),
+         "image": [hero_url], "author": AUTHOR, "publisher": PUBLISHER, "datePublished": PUBLISHED, "dateModified": PUBLISHED,
          "mainEntityOfPage": {"@type": "WebPage", "@id": url}, "inLanguage": "en-TT"},
         {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", ans)}} for q, ans in faqs]},
@@ -224,13 +287,17 @@ def build_article(a, others):
     page = head(fm["seo_title"], fm["meta_description"], url, og_img, a["ogw"], a["ogh"], a["alt"], "article", ld)
     page += f'''
 <main id="main-content" class="post">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog/">Blog</a></nav>
   <article>
     <header class="post-head">
-      <h1>{e(h1)}</h1>
-      <p class="byline">By Peter Sandy, LimeLogic Studio <span aria-hidden="true">&#183;</span> Last checked <time datetime="{fm["last_checked"]}">15 December 2026</time> <span aria-hidden="true">&#183;</span> {a["minutes"]} min read</p>
+      <nav class="eyebrow crumbs" aria-label="Breadcrumb">
+        <span class="dot"></span>
+        <a href="/">Home</a><span aria-hidden="true">/</span><a href="/blog/" class="idx">Blog</a>
+        <span class="rule"></span>
+      </nav>
+      <h1 class="h-section">{e(h1)}</h1>
+      <p class="case-meta byline"><span class="case-client">By Peter Sandy, LimeLogic Studio</span><span>Last checked <time datetime="{fm["last_checked"]}">15 December 2026</time></span><span>{a["minutes"]} min read</span></p>
     </header>
-    <figure class="post-hero">{picture(a, True)}</figure>
+    <figure class="case-media post-hero">{picture(a, True)}</figure>
     <div class="prose">
 {md_to_html(main_md)}
       <h2 id="questions">Questions people ask</h2>
@@ -241,15 +308,17 @@ def build_article(a, others):
     </div>
   </article>
   <aside class="cta-block" aria-label="Talk to us on WhatsApp">
-    <h2>{e(a["cta_h"])}</h2>
-    <p>{e(a["cta_p"])} Drop us a message and we go reach back.</p>
-    <div class="cta-row">
-      <a class="btn btn-lime" href="{WA}" target="_blank" rel="noopener">WhatsApp us &#8594;</a>
-      <a class="btn btn-ghost" href="{CAL}" target="_blank" rel="noopener">Book a call</a>
+    <div class="cta-inner">
+      <p class="cta-block-text">{e(a["cta_h"])}</p>
+      <p class="cta-sub">{e(a["cta_p"])} Drop us a message and we go reach back.</p>
+      <div class="cta-block-btns">
+        <a class="btn btn-lime" href="{WA}" target="_blank" rel="noopener">WhatsApp Us &#8594;</a>
+        <a class="btn btn-ghost" href="{CAL}" target="_blank" rel="noopener">Book a Discovery Call</a>
+      </div>
     </div>
   </aside>
   <nav class="more" aria-label="More from the blog">
-    <h2>More from the blog</h2>
+    <div class="eyebrow"><span class="dot"></span><span>/ MORE FROM THE BLOG</span><span class="rule"></span></div>
     <ul>
 {more}
     </ul>
@@ -273,35 +342,39 @@ def build_index():
             {"@type": "ListItem", "position": 1, "name": "Home", "item": ORIGIN + "/"},
             {"@type": "ListItem", "position": 2, "name": "Blog", "item": url}]},
     ]
-    cards = "\n".join(f'''    <li class="card">
-      <a href="/blog/{a["slug"]}/">
-        {picture(a, i == 0)}
-        <div class="card-body">
-          <p class="card-meta"><time datetime="{PUBLISHED}">{PUBLISHED_HUMAN}</time> <span aria-hidden="true">&#183;</span> {a["minutes"]} min read</p>
-          <h2>{e(a["h1"])}</h2>
-          <p>{e(a["summary"])}</p>
-          <span class="card-more">Read the guide &#8594;</span>
-        </div>
-      </a>
+    cards = "\n".join(f'''    <li>
+      <article class="work-tile blog-tile">
+        <a class="blog-tile-hit" href="/blog/{a["slug"]}/">
+          <div class="work-tile-media">{picture(a, i == 0)}</div>
+          <div class="work-tile-body">
+            <p class="case-meta"><span class="case-client"><time datetime="{PUBLISHED}">{PUBLISHED_HUMAN}</time></span><span>{a["minutes"]} min read</span></p>
+            <h2>{e(a["h1"])}</h2>
+            <p>{e(a["summary"])}</p>
+            <span class="work-tile-link">Read the guide &#8594;</span>
+          </div>
+        </a>
+      </article>
     </li>''' for i, a in enumerate(ARTICLES))
     page = head("LimeLogic Studio Blog | Guides for Trinidad and Tobago Businesses", desc, url,
                 f'{ORIGIN}/assets/images/og-image.jpg', 1200, 630, "LimeLogic Studio", "website", ld)
     page += f'''
 <main id="main-content" class="blog-index">
   <header class="index-head">
-    <p class="eyebrow">Blog</p>
-    <h1>LimeLogic Studio Blog</h1>
+    <div class="eyebrow"><span class="dot"></span><span class="idx">Blog</span><span>/ GUIDES FOR T&amp;T BUSINESS</span><span class="rule"></span></div>
+    <h1 class="h-display">LimeLogic Studio <em>Blog.</em></h1>
     <p class="lede">Straight answers for Trinidad and Tobago business owners: how to get found, what things cost and what to do next.</p>
   </header>
   <ul class="cards">
 {cards}
   </ul>
   <aside class="cta-block" aria-label="Talk to us on WhatsApp">
-    <h2>Got a question about your business?</h2>
-    <p>Send it to us on WhatsApp. Drop us a message and we go reach back.</p>
-    <div class="cta-row">
-      <a class="btn btn-lime" href="{WA}" target="_blank" rel="noopener">WhatsApp us &#8594;</a>
-      <a class="btn btn-ghost" href="{CAL}" target="_blank" rel="noopener">Book a call</a>
+    <div class="cta-inner">
+      <p class="cta-block-text">Got a question about your business?</p>
+      <p class="cta-sub">Send it to us on WhatsApp. Drop us a message and we go reach back.</p>
+      <div class="cta-block-btns">
+        <a class="btn btn-lime" href="{WA}" target="_blank" rel="noopener">WhatsApp Us &#8594;</a>
+        <a class="btn btn-ghost" href="{CAL}" target="_blank" rel="noopener">Book a Discovery Call</a>
+      </div>
     </div>
   </aside>
 </main>
