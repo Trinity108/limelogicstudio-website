@@ -39,10 +39,12 @@ var SERVICES = [
     n: '03',
     title: 'Web Build',
     outcome: 'A site that loads fast, reads clearly, and turns visitors into leads. The starting point for everything else we do together.',
-    deliverables: ['Conversion-focused design + copywriting', 'Mobile-first, SEO-ready build', 'Cloudflare Pages deploy + handoff'],
+    deliverables: ['Conversion-focused design + copywriting', 'Mobile-first, SEO-ready build', 'Contact form + basic SEO setup', 'Your domain connected', 'Cloudflare Pages deploy + handoff', '1 round of revisions after delivery', 'Basic upkeep, free'],
+    delivLabel: 'Every size includes',
     whoFor: 'Businesses with a story to tell and a website that does not tell it.',
     retainer: false,
     pricingTTD: 'From TT$8,000',
+    sizes: [['5 sections', 'TT$8,000 to 12,000'], ['8 sections', 'TT$13,000 to 18,000'], ['10 sections + animations', 'TT$20,000 to 28,000']],
   },
   {
     n: '04',
@@ -72,7 +74,10 @@ function renderServices() {
 
   var html = '';
   SERVICES.forEach(function(svc) {
-    var delivs = svc.deliverables.map(function(d) { return '<span>' + d + '</span>'; }).join('');
+    var delivs = (svc.delivLabel ? '<b class="deliv-label">' + svc.delivLabel + '</b>' : '') + svc.deliverables.map(function(d) { return '<span>' + d + '</span>'; }).join('');
+    var sizes = svc.sizes
+      ? '<ul class="svc-sizes">' + svc.sizes.map(function(z) { return '<li><b>' + z[0] + '</b> ' + z[1] + '</li>'; }).join('') + '</ul>'
+      : '';
     var badge = svc.retainer
       ? '<span class="svc-retainer-badge" aria-label="Monthly retainer">Retainer</span>'
       : '';
@@ -86,6 +91,7 @@ function renderServices() {
     html += '<p class="svc-outcome">' + svc.outcome + '</p>';
     html += '<p class="svc-who"><b>For:</b> ' + svc.whoFor + '</p>';
     html += ttd;
+    html += sizes;
     html += '</div>';
     html += '<div class="deliv">' + delivs + '</div>';
     html += '</div>';
