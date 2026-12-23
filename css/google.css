@@ -153,6 +153,7 @@ summary{cursor:pointer;padding:8px 0;text-decoration:underline;text-underline-of
 .chalk input:checked+.chalk-in .who::after{content:'✓';margin-left:12px;color:#C6EA4E;font-family:'DM Sans',sans-serif}
 .chalk input:focus-visible+.chalk-in{outline:4px solid var(--navy);outline-offset:4px}
 .note{max-width:44em}
+.note+.note{margin-top:14px}
 .prices .btn{margin-top:30px}
 .typed{margin-top:22px;max-width:44em}
 .typed q{font-weight:700}
