@@ -39,7 +39,8 @@ var SERVICES = [
     n: '03',
     title: 'Web Build',
     outcome: 'A site that loads fast, reads clearly, and turns visitors into leads. The starting point for everything else we do together.',
-    deliverables: ['Conversion-focused design + copywriting', 'Mobile-first, SEO-ready build', 'Contact form + basic SEO setup', 'Your domain connected', 'Cloudflare Pages deploy + handoff', '1 round of revisions after delivery', 'Basic upkeep, free'],
+    deliverables: ['Conversion-focused design + copywriting', 'Mobile-first, SEO-ready build', 'Contact form + basic SEO setup', 'Your domain connected', 'Cloudflare Pages deploy + handoff', '1 round of revisions after delivery', 'Basic upkeep, free for 3 months'],
+    upkeep: 'Basic upkeep is free for the first 3 months after a website launches. It covers: fixing anything broken in what we built, keeping the contact form and domain connection working, and small text swaps (hours, phone number, prices). It does not cover new sections, new pages, new photos, rewrites or blog posts. Those go to the Website content add-on, quoted per job.',
     delivLabel: 'Every size includes',
     whoFor: 'Businesses with a story to tell and a website that does not tell it.',
     retainer: false,
@@ -92,6 +93,7 @@ function renderServices() {
     html += '<p class="svc-who"><b>For:</b> ' + svc.whoFor + '</p>';
     html += ttd;
     html += sizes;
+    html += svc.upkeep ? '<p class="svc-upkeep">' + svc.upkeep + '</p>' : '';
     html += '</div>';
     html += '<div class="deliv">' + delivs + '</div>';
     html += '</div>';

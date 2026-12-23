@@ -1205,3 +1205,6 @@ section#process{background:rgba(6,6,6,0.72)}
 @media (max-width:520px){
   .svc-numbered .item .svc-sizes li b{display:block;margin:0}
 }
+
+/* Web Build: what free basic upkeep covers */
+.s-services .svc-numbered .item .body p.svc-upkeep{margin:14px 0 0;font-size:16px;line-height:1.55;color:#f5f5f5}
