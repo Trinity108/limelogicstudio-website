@@ -1208,3 +1208,7 @@ section#process{background:rgba(6,6,6,0.72)}
 
 /* Web Build: what free basic upkeep covers */
 .s-services .svc-numbered .item .body p.svc-upkeep{margin:14px 0 0;font-size:16px;line-height:1.55;color:#f5f5f5}
+
+/* How we start: wider middle card, so the Strategy Day text does not stretch the row */
+@media (min-width:1100px){.path-steps{grid-template-columns:minmax(0,1fr) minmax(0,2.5fr) minmax(0,1fr)}}
+@media (max-width:1099px){.path-steps{grid-template-columns:1fr}}
